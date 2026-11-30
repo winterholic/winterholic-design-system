@@ -133,6 +133,10 @@ export function StateView({ kind = 'empty', title, body, action, icon }) {
 
 /* ───────── 시트·모달 ───────── */
 function useDialog(open, onClose, ref) {
+  // onClose 는 쓰는 쪽에서 매 렌더 새 함수로 넘기기 쉽다. 효과의 의존성에 두면 입력할 때마다(부모가 다시 그려질 때마다) 정리·재실행되며
+  // 초점이 첫 입력칸으로 되돌아간다. 최신 onClose 는 ref 로 읽고, 초점 이동·키 처리는 열릴 때 한 번만 한다
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
   useEffect(() => {
     if (!open) return undefined;
     const prev = document.activeElement;
@@ -140,12 +144,12 @@ function useDialog(open, onClose, ref) {
     const focusables = () => [...el.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter((n) => !n.disabled);
     (focusables()[0] ?? el).focus?.({ preventScroll: true });
     const onKey = (e) => {
-      if (e.key === 'Escape') { e.stopPropagation(); onClose?.(); }
+      if (e.key === 'Escape') { e.stopPropagation(); closeRef.current?.(); }
       if (e.key === 'Tab') { const f = focusables(); if (!f.length) return; const first = f[0], last = f[f.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
     };
     document.addEventListener('keydown', onKey);
     return () => { document.removeEventListener('keydown', onKey); prev?.focus?.({ preventScroll: true }); };
-  }, [open, onClose, ref]);
+  }, [open, ref]);
 }
 export function BottomSheet({ open, onClose, title, children, footer, id }) {
   const ref = useRef(null);
