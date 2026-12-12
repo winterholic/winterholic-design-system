@@ -149,14 +149,15 @@
 /* Segmented: 2~4개의 짧은 상호 배타 옵션(보기 방식·정렬). 네이티브 라디오를 숨겨 키보드 동작을 그대로 쓴다 */
 .tk-segmented {
   --tk-_h: var(--tk-component-segmented-height);
-  box-sizing: border-box; height: var(--tk-_h);
+  /* min-height: 자식이 앱 CSS 로 트랙보다 커져도 컨테이너가 같이 커진다(고정 height 면 활성 칸이 트랙 밖으로 빠져 아래 요소를 덮는다) */
+  box-sizing: border-box; min-height: var(--tk-_h);
   display: inline-flex; align-self: flex-start; width: fit-content; max-width: 100%; gap: var(--tk-space-0-5); padding: var(--tk-component-segmented-padding);
   border-radius: var(--tk-component-segmented-radius); background: var(--tk-component-segmented-track);
   border: var(--tk-border-width-hairline) solid var(--tk-color-border-subtle);
 }
 .tk-segmented--lg { --tk-_h: var(--tk-component-segmented-height-lg); }
 /* 폼 안(.tk-field)의 세그먼트는 옆 입력(40)과 높이를 맞춘다. 34 로 남으면 새 회의록의 "범위"·"회의 날짜" 처럼 같은 줄에서 아래가 안 맞는다 */
-.tk-field > .tk-segmented { box-sizing: border-box; height: var(--tk-size-control-md); align-items: stretch; }
+.tk-field > .tk-segmented { box-sizing: border-box; min-height: var(--tk-size-control-md); align-items: stretch; }
 .tk-field > .tk-segmented > label { height: auto; }
 .tk-segmented--block { display: flex; width: 100%; align-self: stretch; }
 .tk-segmented--block > label { flex: 1 1 0; }
