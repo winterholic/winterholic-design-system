@@ -55,8 +55,8 @@ export function pageErrorFinding(name, error) {
   return { rule: 'page-error', status: 'render-error', sig: name, detail: String(error?.message ?? error) };
 }
 
-const fmt = (n) => Number(Number(n).toFixed(1)).toString();
-const rectText = (r) => `@ ${fmt(r.x)},${fmt(r.y)}`;
+export const fmt = (n) => Number(Number(n).toFixed(1)).toString();
+export const rectText = (r) => `@ ${fmt(r.x)},${fmt(r.y)}`;
 
 export function touchTargetFinding({ kind = 'target', sig, visual, hit, fontSize }) {
   if (kind === 'input-font') {

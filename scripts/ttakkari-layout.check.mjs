@@ -16,8 +16,10 @@ import { pathToFileURL } from 'node:url';
 import {
   dialogClosedError, dialogMeasurementError, fileButtonMismatch, findSilentClip,
   inspectDynamicTargets, navigationError, pageErrorFinding, tableViewportFinding,
-  touchTargetFinding, validateTargets,
+  touchTargetFinding, validateTargets, fmt, rectText,
 } from './ttakkari-layout.rules.mjs';
+const fmtSource = fmt.toString();
+const rectTextSource = rectText.toString();
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, '').split(/=(.*)/s)).map(([k, v]) => [k, v ?? true]));
 const WIDTHS = (args.widths ? String(args.widths).split(',').map(Number) : [320, 390, 768, 1024, 1440]);
@@ -69,6 +71,7 @@ const stub = args.stub ? (await import(pathToFileURL(resolve(String(args.stub)))
 const inPage = (opts) => {
   const { stress, long, touch, insets } = opts;
   const findSilentClip = window.__ttakkariLayoutFindSilentClip;
+  const touchTargetFinding = window.__ttakkariLayoutTouchTargetFinding;
   if (typeof findSilentClip !== 'function') throw new Error('layout checker silent-clip policy was not installed');
   const vw = innerWidth, vh = innerHeight;
   const out = [];
@@ -363,6 +366,8 @@ for (const t of targets) {
         if (BROWSER === 'webkit' && insets) await rewriteSafeArea(ctx, insets);
         const page = await ctx.newPage();
         await page.addInitScript({ content: `window.__ttakkariLayoutFindSilentClip = ${findSilentClip.toString()};` });
+        // 브라우저 안(inPage)에서는 Node 의 import 가 보이지 않는다. 터치 판정 함수와 그 보조 함수를 페이지에 함께 심는다
+        await page.addInitScript({ content: `(() => { const fmt = ${fmtSource}; const rectText = ${rectTextSource}; window.__ttakkariLayoutTouchTargetFinding = ${touchTargetFinding.toString()}; })();` });
         const errors = [];
         page.on('pageerror', (e) => errors.push(String(e)));
         if (stub) await stub(ctx, page, base);
@@ -407,12 +412,15 @@ for (const t of targets) {
                 if (unstable) throw new Error(unstable);
                 return await dialog.evaluate(inDialog, { insets });
               } finally {
-                if (openedByChecker) await dialog.evaluate((d) => {
-                  if (!d.isConnected) throw new Error('dialog target was removed before closing');
-                  if (d.open) d.close();
-                  const failure = dialogClosedError(d.open);
+                if (openedByChecker) {
+                  const stillOpen = await dialog.evaluate((d) => {
+                    if (!d.isConnected) throw new Error('dialog target was removed before closing');
+                    if (d.open) d.close();
+                    return d.open;
+                  });
+                  const failure = dialogClosedError(stillOpen);
                   if (failure) throw new Error(failure);
-                });
+                }
               }
             }, (dialog) => dialog.evaluate((d) => d.isConnected));
             found.push(...dialogReport.findings, ...dialogReport.errors);
