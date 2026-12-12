@@ -298,6 +298,8 @@
   font: var(--tk-font-weight-regular) var(--tk-font-size-xs) / var(--tk-font-line-height-normal) var(--tk-font-family-sans);
   color: var(--tk-color-text-tertiary);
 }
+/* 아이콘 없는 도움말은 문장으로 흐른다. flex 로 두면 문장 속 <strong>·<code> 가 따로 칸을 차지해 글이 여러 칸으로 갈라진다 */
+.tk-help:not(:has(> .tk-icon, > svg)), .tk-error:not(:has(> .tk-icon, > svg)) { display: block; }
 .tk-error { color: var(--tk-color-text-danger); }
 .tk-error > .tk-icon { --tk-_icon: var(--tk-size-icon-sm); }
 
