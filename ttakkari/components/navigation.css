@@ -8,6 +8,7 @@
   background: var(--tk-component-header-bg);
   border-bottom: var(--tk-border-width-hairline) solid var(--tk-component-header-border);
 }
+/* 높이는 메타 유무와 무관하게 고정이다. 메타가 없으면 제목이 세로 가운데에 서서 화면마다 헤더 높이가 들쭉날쭉하지 않다 */
 .tk-header__inner {
   display: flex; align-items: center; gap: var(--tk-component-header-gap);
   height: var(--tk-component-header-height); padding-inline: var(--tk-space-2);

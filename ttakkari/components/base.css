@@ -75,6 +75,25 @@
 .tk-skeleton--block { height: var(--tk-size-control-lg); border-radius: var(--tk-radius-lg); }
 .tk-skeleton--glyph { width: var(--tk-component-artifact-glyph); height: var(--tk-component-artifact-glyph); border-radius: var(--tk-component-artifact-glyph-radius); flex: none; }
 
+/* 접이식: 브라우저 기본 ▶ 는 크기·색·간격이 엔진마다 달라 걷어내고, 글자 앞 작은 chevron 하나로 통일한다(열리면 90도 돈다).
+   전부 :where 라 컴포넌트가 자기 summary 를 정하면 그쪽이 이긴다. 자기 표식을 그리는 summary 는 ::before 를 none 으로 끈다(.tk-run__more).
+   chevron 은 font-size 0 이라, 같은 ::before 에 글리프(content)를 넣던 기존 summary 도 글자는 안 보이고 chevron 만 남는다. */
+:where(details > summary) { cursor: pointer; list-style: none; border-radius: var(--tk-radius-sm); }
+:where(details > summary)::-webkit-details-marker { display: none; }
+:where(details > summary)::before {
+  content: ""; display: inline-block; flex: none; vertical-align: middle; font-size: 0; line-height: 0;
+  width: var(--tk-size-icon-xs); height: var(--tk-size-icon-xs); margin-inline-end: var(--tk-space-1-5);
+  background: currentColor; color: var(--tk-color-text-tertiary);
+  transition: transform var(--tk-motion-duration-fast) var(--tk-motion-easing-standard);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+:where(details[open] > summary)::before { transform: rotate(90deg); }
+:where(details > summary:hover)::before { color: var(--tk-color-text-secondary); }
+:where(details > summary):focus-visible { outline: var(--tk-focus-ring-width) solid var(--tk-color-interactive-focus-ring); outline-offset: var(--tk-focus-ring-offset); }
+@media (pointer: coarse) { :where(details > summary) { min-height: var(--tk-size-touch-target-min); align-content: center; } }
+@media (prefers-reduced-motion: reduce) { :where(details > summary)::before { transition: none; } }
+
 /* 구분선 */
 .tk-divider { border: 0; border-top: var(--tk-border-width-hairline) solid var(--tk-color-border-default); margin-block: var(--tk-space-6); }
 .tk-divider--subtle { border-top-color: var(--tk-color-border-subtle); margin-block: var(--tk-space-4); }

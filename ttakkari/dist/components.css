@@ -78,6 +78,25 @@
 .tk-skeleton--block { height: var(--tk-size-control-lg); border-radius: var(--tk-radius-lg); }
 .tk-skeleton--glyph { width: var(--tk-component-artifact-glyph); height: var(--tk-component-artifact-glyph); border-radius: var(--tk-component-artifact-glyph-radius); flex: none; }
 
+/* 접이식: 브라우저 기본 ▶ 는 크기·색·간격이 엔진마다 달라 걷어내고, 글자 앞 작은 chevron 하나로 통일한다(열리면 90도 돈다).
+   전부 :where 라 컴포넌트가 자기 summary 를 정하면 그쪽이 이긴다. 자기 표식을 그리는 summary 는 ::before 를 none 으로 끈다(.tk-run__more).
+   chevron 은 font-size 0 이라, 같은 ::before 에 글리프(content)를 넣던 기존 summary 도 글자는 안 보이고 chevron 만 남는다. */
+:where(details > summary) { cursor: pointer; list-style: none; border-radius: var(--tk-radius-sm); }
+:where(details > summary)::-webkit-details-marker { display: none; }
+:where(details > summary)::before {
+  content: ""; display: inline-block; flex: none; vertical-align: middle; font-size: 0; line-height: 0;
+  width: var(--tk-size-icon-xs); height: var(--tk-size-icon-xs); margin-inline-end: var(--tk-space-1-5);
+  background: currentColor; color: var(--tk-color-text-tertiary);
+  transition: transform var(--tk-motion-duration-fast) var(--tk-motion-easing-standard);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+:where(details[open] > summary)::before { transform: rotate(90deg); }
+:where(details > summary:hover)::before { color: var(--tk-color-text-secondary); }
+:where(details > summary):focus-visible { outline: var(--tk-focus-ring-width) solid var(--tk-color-interactive-focus-ring); outline-offset: var(--tk-focus-ring-offset); }
+@media (pointer: coarse) { :where(details > summary) { min-height: var(--tk-size-touch-target-min); align-content: center; } }
+@media (prefers-reduced-motion: reduce) { :where(details > summary)::before { transition: none; } }
+
 /* 구분선 */
 .tk-divider { border: 0; border-top: var(--tk-border-width-hairline) solid var(--tk-color-border-default); margin-block: var(--tk-space-6); }
 .tk-divider--subtle { border-top-color: var(--tk-color-border-subtle); margin-block: var(--tk-space-4); }
@@ -458,6 +477,7 @@
   background: var(--tk-component-header-bg);
   border-bottom: var(--tk-border-width-hairline) solid var(--tk-component-header-border);
 }
+/* 높이는 메타 유무와 무관하게 고정이다. 메타가 없으면 제목이 세로 가운데에 서서 화면마다 헤더 높이가 들쭉날쭉하지 않다 */
 .tk-header__inner {
   display: flex; align-items: center; gap: var(--tk-component-header-gap);
   height: var(--tk-component-header-height); padding-inline: var(--tk-space-2);
@@ -864,6 +884,9 @@ a.tk-card, .tk-card--interactive { text-decoration: none; cursor: pointer; trans
   color: var(--tk-color-text-secondary); font-size: var(--tk-font-size-sm); line-height: var(--tk-font-line-height-relaxed);
 }
 .tk-empty--boxed { border: var(--tk-border-width-hairline) dashed var(--tk-color-border-default); border-radius: var(--tk-radius-lg); }
+/* 화면 전체가 비었을 때(쪽 단위). 점선 상자는 "여기에 끌어다 놓기" 로 읽히므로 업로드 영역이 아니면 테두리 없이 가운데에 둔다.
+   그림은 이 수준에서만 얹는다. 섹션 안의 빈 상태는 .tk-empty--boxed 에 글만 쓴다 */
+.tk-empty--page { padding-block: var(--tk-space-8); }
 .tk-empty > .tk-icon { --tk-_icon: var(--tk-size-icon-xl); color: var(--tk-color-text-tertiary); }
 .tk-empty > .tk-avatar { margin-bottom: var(--tk-space-1); }
 .tk-empty__title { margin: 0; color: var(--tk-color-text-primary); font: var(--tk-font-weight-semibold) var(--tk-font-size-md) / var(--tk-font-line-height-normal) var(--tk-font-family-sans); }
@@ -876,10 +899,11 @@ a.tk-card, .tk-card--interactive { text-decoration: none; cursor: pointer; trans
    <figure class="tk-art tk-art--md" data-art="state-empty"><img src="…" alt="" width="480" height="480" loading="lazy" decoding="async"></figure>
    그림이 아직 없거나 못 불러오면 data-pending 으로 자리만 남긴다: <figure class="tk-art tk-art--md" data-pending data-art="state-empty"><svg class="tk-icon"/></figure>
    정사각 상자 안에 비율대로 들어가고(contain) 상자를 넘지 않는다. 다크에서는 윤곽 띠(color.art.halo)가 Ink 외곽선을 띄운다. 스켈레톤·아바타 자리에 쓰지 않는다. */
-.tk-art { --tk-_art: calc(var(--tk-space-24) * 1.6); display: block; flex: none; width: var(--tk-_art); max-width: 100%; aspect-ratio: 1 / 1; margin: 0; }
-.tk-art--sm { --tk-_art: var(--tk-space-24); }
-.tk-art--md { --tk-_art: calc(var(--tk-space-24) * 1.6); }
-.tk-art--lg { --tk-_art: calc(var(--tk-space-24) * 2.4); }
+.tk-art { --tk-_art: calc(var(--tk-space-24) * 1.25); --tk-_art-cap: 20dvh; display: block; flex: none; width: min(var(--tk-_art), var(--tk-_art-cap)); max-width: 100%; aspect-ratio: 1 / 1; margin: 0; }
+.tk-art--sm { --tk-_art: calc(var(--tk-space-24) * 0.75); }
+.tk-art--md { --tk-_art: calc(var(--tk-space-24) * 1.25); }
+/* 온보딩처럼 그림이 주인공인 화면만 크게 쓴다. 그래도 화면 높이의 30% 를 넘지 않는다 */
+.tk-art--lg { --tk-_art: calc(var(--tk-space-24) * 2.4); --tk-_art-cap: 30dvh; }
 .tk-art > img {
   display: block; width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none;
   filter: drop-shadow(var(--tk-space-px) 0 0 var(--tk-color-art-halo)) drop-shadow(calc(-1 * var(--tk-space-px)) 0 0 var(--tk-color-art-halo)) drop-shadow(0 var(--tk-space-px) 0 var(--tk-color-art-halo)) drop-shadow(0 calc(-1 * var(--tk-space-px)) 0 var(--tk-color-art-halo));
@@ -1161,7 +1185,7 @@ a.tk-card, .tk-card--interactive { text-decoration: none; cursor: pointer; trans
 .tk-run__actions > :last-child:not(:first-child) { margin-left: auto; }
 /* 접힘: <details class="tk-run__more"> 로 단계·로그를 접는다. 끝난 카드는 기본으로 접힌다 */
 .tk-run__more > summary { display: inline-flex; align-items: center; gap: var(--tk-space-1); min-height: var(--tk-size-control-xs); cursor: pointer; list-style: none; color: var(--tk-color-text-secondary); font: var(--tk-font-weight-medium) var(--tk-font-size-sm) / 1 var(--tk-font-family-sans); border-radius: var(--tk-radius-sm); }
-.tk-run__more > summary::-webkit-details-marker { display: none; }
+.tk-run__more > summary::-webkit-details-marker, .tk-run__more > summary::before { display: none; }
 .tk-run__more > summary::after { content: ""; width: var(--tk-size-icon-sm); height: var(--tk-size-icon-sm); background: currentColor; transition: transform var(--tk-motion-duration-normal) var(--tk-motion-easing-standard);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat; }

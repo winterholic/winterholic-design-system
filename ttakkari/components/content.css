@@ -107,6 +107,9 @@ a.tk-card, .tk-card--interactive { text-decoration: none; cursor: pointer; trans
   color: var(--tk-color-text-secondary); font-size: var(--tk-font-size-sm); line-height: var(--tk-font-line-height-relaxed);
 }
 .tk-empty--boxed { border: var(--tk-border-width-hairline) dashed var(--tk-color-border-default); border-radius: var(--tk-radius-lg); }
+/* 화면 전체가 비었을 때(쪽 단위). 점선 상자는 "여기에 끌어다 놓기" 로 읽히므로 업로드 영역이 아니면 테두리 없이 가운데에 둔다.
+   그림은 이 수준에서만 얹는다. 섹션 안의 빈 상태는 .tk-empty--boxed 에 글만 쓴다 */
+.tk-empty--page { padding-block: var(--tk-space-8); }
 .tk-empty > .tk-icon { --tk-_icon: var(--tk-size-icon-xl); color: var(--tk-color-text-tertiary); }
 .tk-empty > .tk-avatar { margin-bottom: var(--tk-space-1); }
 .tk-empty__title { margin: 0; color: var(--tk-color-text-primary); font: var(--tk-font-weight-semibold) var(--tk-font-size-md) / var(--tk-font-line-height-normal) var(--tk-font-family-sans); }
@@ -119,10 +122,11 @@ a.tk-card, .tk-card--interactive { text-decoration: none; cursor: pointer; trans
    <figure class="tk-art tk-art--md" data-art="state-empty"><img src="…" alt="" width="480" height="480" loading="lazy" decoding="async"></figure>
    그림이 아직 없거나 못 불러오면 data-pending 으로 자리만 남긴다: <figure class="tk-art tk-art--md" data-pending data-art="state-empty"><svg class="tk-icon"/></figure>
    정사각 상자 안에 비율대로 들어가고(contain) 상자를 넘지 않는다. 다크에서는 윤곽 띠(color.art.halo)가 Ink 외곽선을 띄운다. 스켈레톤·아바타 자리에 쓰지 않는다. */
-.tk-art { --tk-_art: calc(var(--tk-space-24) * 1.6); display: block; flex: none; width: var(--tk-_art); max-width: 100%; aspect-ratio: 1 / 1; margin: 0; }
-.tk-art--sm { --tk-_art: var(--tk-space-24); }
-.tk-art--md { --tk-_art: calc(var(--tk-space-24) * 1.6); }
-.tk-art--lg { --tk-_art: calc(var(--tk-space-24) * 2.4); }
+.tk-art { --tk-_art: calc(var(--tk-space-24) * 1.25); --tk-_art-cap: 20dvh; display: block; flex: none; width: min(var(--tk-_art), var(--tk-_art-cap)); max-width: 100%; aspect-ratio: 1 / 1; margin: 0; }
+.tk-art--sm { --tk-_art: calc(var(--tk-space-24) * 0.75); }
+.tk-art--md { --tk-_art: calc(var(--tk-space-24) * 1.25); }
+/* 온보딩처럼 그림이 주인공인 화면만 크게 쓴다. 그래도 화면 높이의 30% 를 넘지 않는다 */
+.tk-art--lg { --tk-_art: calc(var(--tk-space-24) * 2.4); --tk-_art-cap: 30dvh; }
 .tk-art > img {
   display: block; width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none;
   filter: drop-shadow(var(--tk-space-px) 0 0 var(--tk-color-art-halo)) drop-shadow(calc(-1 * var(--tk-space-px)) 0 0 var(--tk-color-art-halo)) drop-shadow(0 var(--tk-space-px) 0 var(--tk-color-art-halo)) drop-shadow(0 calc(-1 * var(--tk-space-px)) 0 var(--tk-color-art-halo));
