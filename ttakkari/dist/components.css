@@ -961,8 +961,9 @@ a.tk-card, .tk-card--interactive { text-decoration: none; cursor: pointer; trans
 .tk-list__title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--tk-color-text-primary); font: var(--tk-font-weight-medium) var(--tk-font-size-md) / var(--tk-font-line-height-normal) var(--tk-font-family-sans); }
 .tk-list__title--wrap { white-space: normal; overflow-wrap: anywhere; }
 .tk-list__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tk-space-0-5) var(--tk-space-1-5); min-width: 0; color: var(--tk-color-text-tertiary); font: var(--tk-font-weight-regular) var(--tk-font-size-xs) / var(--tk-font-line-height-normal) var(--tk-font-family-sans); }
-.tk-list__meta > * + *::before { content: "·"; margin-right: var(--tk-space-1-5); color: var(--tk-color-text-tertiary); }
-.tk-list__meta > .tk-badge::before, .tk-list__meta > .tk-badge + *::before { content: none; }
+/* 구분점은 앞 항목 뒤에 붙인다. 줄이 바뀔 때 새 줄이 점으로 시작하지 않는다. 배지 양옆에는 점이 없다. */
+.tk-list__meta > :not(:last-child)::after { content: "·"; margin-left: var(--tk-space-1-5); color: var(--tk-color-text-tertiary); }
+.tk-list__meta > .tk-badge::after, .tk-list__meta > :has(+ .tk-badge)::after { content: none; }
 .tk-list__snippet { margin: var(--tk-space-0-5) 0 0; color: var(--tk-color-text-secondary); font-size: var(--tk-font-size-sm); line-height: var(--tk-font-line-height-relaxed); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .tk-list__snippet mark, .tk-list__title mark { background: var(--tk-color-highlight-mark); color: var(--tk-color-highlight-mark-text); border-radius: var(--tk-radius-xs); padding-inline: 0.1em; }
 .tk-list__end { display: flex; align-items: center; gap: var(--tk-space-1); flex: none; color: var(--tk-color-text-tertiary); }
@@ -1177,9 +1178,10 @@ a.tk-card, .tk-card--interactive { text-decoration: none; cursor: pointer; trans
 .tk-run[data-state="cancelled"] { --tk-_rail: var(--tk-color-run-cancelled-icon); }
 .tk-run[data-state="cancelled"] .tk-steps { opacity: var(--tk-opacity-muted); }
 .tk-run__head { display: flex; align-items: flex-start; gap: var(--tk-space-2) var(--tk-space-3); min-width: 0; }
-.tk-run__title { flex: 1 1 auto; min-width: 0; margin: 0; color: var(--tk-color-text-primary); font: var(--tk-font-weight-semibold) var(--tk-font-size-md) / var(--tk-font-line-height-normal) var(--tk-font-family-sans); }
+/* 긴 제목은 두 줄까지 보이고 말줄임. 글자 수로 미리 자르면 말줄임 없이 끊겨 보인다. */
+.tk-run__title { flex: 1 1 auto; min-width: 0; margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; color: var(--tk-color-text-primary); font: var(--tk-font-weight-semibold) var(--tk-font-size-md) / var(--tk-font-line-height-normal) var(--tk-font-family-sans); }
 .tk-run__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tk-space-1) var(--tk-space-2); color: var(--tk-color-text-tertiary); font: var(--tk-font-weight-regular) var(--tk-font-size-xs) / var(--tk-font-line-height-normal) var(--tk-font-family-sans); }
-.tk-run__meta > * + *::before { content: "·"; margin-right: var(--tk-space-2); }
+.tk-run__meta > :not(:last-child)::after { content: "·"; margin-left: var(--tk-space-2); }
 .tk-run__elapsed { font-family: var(--tk-font-family-mono); font-variant-numeric: tabular-nums; }
 .tk-run__summary { margin: 0; color: var(--tk-color-text-secondary); font: var(--tk-font-weight-regular) var(--tk-font-size-sm) / var(--tk-font-line-height-relaxed) var(--tk-font-family-sans); }
 .tk-run__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tk-space-2); }
@@ -1335,7 +1337,7 @@ a.tk-card, .tk-card--interactive { text-decoration: none; cursor: pointer; trans
 .tk-artifact-card__body { display: flex; flex-direction: column; gap: var(--tk-space-0-5); min-width: 0; }
 .tk-artifact-card__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--tk-color-text-primary); font: var(--tk-font-weight-medium) var(--tk-font-size-sm) / var(--tk-font-line-height-normal) var(--tk-font-family-sans); }
 .tk-artifact-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tk-space-0-5) var(--tk-component-artifact-meta-gap); color: var(--tk-color-text-tertiary); font: var(--tk-font-weight-regular) var(--tk-font-size-xs) / var(--tk-font-line-height-normal) var(--tk-font-family-sans); }
-.tk-artifact-card__meta > * + *::before { content: "·"; margin-right: var(--tk-component-artifact-meta-gap); }
+.tk-artifact-card__meta > :not(:last-child)::after { content: "·"; margin-left: var(--tk-component-artifact-meta-gap); }
 /* 여러 결과물: 세로로 쌓고 넷째부터는 '모두 보기' */
 .tk-artifacts { display: flex; flex-direction: column; gap: var(--tk-space-2); }
 

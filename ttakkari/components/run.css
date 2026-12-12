@@ -17,9 +17,10 @@
 .tk-run[data-state="cancelled"] { --tk-_rail: var(--tk-color-run-cancelled-icon); }
 .tk-run[data-state="cancelled"] .tk-steps { opacity: var(--tk-opacity-muted); }
 .tk-run__head { display: flex; align-items: flex-start; gap: var(--tk-space-2) var(--tk-space-3); min-width: 0; }
-.tk-run__title { flex: 1 1 auto; min-width: 0; margin: 0; color: var(--tk-color-text-primary); font: var(--tk-font-weight-semibold) var(--tk-font-size-md) / var(--tk-font-line-height-normal) var(--tk-font-family-sans); }
+/* 긴 제목은 두 줄까지 보이고 말줄임. 글자 수로 미리 자르면 말줄임 없이 끊겨 보인다. */
+.tk-run__title { flex: 1 1 auto; min-width: 0; margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; color: var(--tk-color-text-primary); font: var(--tk-font-weight-semibold) var(--tk-font-size-md) / var(--tk-font-line-height-normal) var(--tk-font-family-sans); }
 .tk-run__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tk-space-1) var(--tk-space-2); color: var(--tk-color-text-tertiary); font: var(--tk-font-weight-regular) var(--tk-font-size-xs) / var(--tk-font-line-height-normal) var(--tk-font-family-sans); }
-.tk-run__meta > * + *::before { content: "·"; margin-right: var(--tk-space-2); }
+.tk-run__meta > :not(:last-child)::after { content: "·"; margin-left: var(--tk-space-2); }
 .tk-run__elapsed { font-family: var(--tk-font-family-mono); font-variant-numeric: tabular-nums; }
 .tk-run__summary { margin: 0; color: var(--tk-color-text-secondary); font: var(--tk-font-weight-regular) var(--tk-font-size-sm) / var(--tk-font-line-height-relaxed) var(--tk-font-family-sans); }
 .tk-run__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tk-space-2); }

@@ -46,7 +46,7 @@
 .tk-artifact-card__body { display: flex; flex-direction: column; gap: var(--tk-space-0-5); min-width: 0; }
 .tk-artifact-card__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--tk-color-text-primary); font: var(--tk-font-weight-medium) var(--tk-font-size-sm) / var(--tk-font-line-height-normal) var(--tk-font-family-sans); }
 .tk-artifact-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tk-space-0-5) var(--tk-component-artifact-meta-gap); color: var(--tk-color-text-tertiary); font: var(--tk-font-weight-regular) var(--tk-font-size-xs) / var(--tk-font-line-height-normal) var(--tk-font-family-sans); }
-.tk-artifact-card__meta > * + *::before { content: "·"; margin-right: var(--tk-component-artifact-meta-gap); }
+.tk-artifact-card__meta > :not(:last-child)::after { content: "·"; margin-left: var(--tk-component-artifact-meta-gap); }
 /* 여러 결과물: 세로로 쌓고 넷째부터는 '모두 보기' */
 .tk-artifacts { display: flex; flex-direction: column; gap: var(--tk-space-2); }
 

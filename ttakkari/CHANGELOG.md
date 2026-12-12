@@ -1,5 +1,9 @@
 # Changelog — Ttakkari Design System
 
+## 1.3.7 — 2026-12-12
+
+- 메타 구분점(`.tk-list__meta`·`.tk-run__meta`·`.tk-artifact-card__meta`)을 앞 항목 뒤(`::after`)로 옮겼다. 줄이 바뀌어도 새 줄이 "·" 로 시작하지 않는다. 배지 양옆 무점 규칙은 동치로 옮겼다.
+
 ## 1.3.6 — 2026-12-12
 
 - `.tk-help`·`.tk-error`: 아이콘이 없으면 block 으로 흐른다. 문장 속 `<strong>` 이 flex 칸이 되어 글이 세 칸으로 갈라지던 결함(게임 스튜디오 안내, 연구 결과 패널).
