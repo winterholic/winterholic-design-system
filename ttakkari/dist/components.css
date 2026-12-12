@@ -304,8 +304,10 @@
   font: var(--tk-font-weight-regular) var(--tk-font-size-xs) / var(--tk-font-line-height-normal) var(--tk-font-family-sans);
   color: var(--tk-color-text-tertiary);
 }
-/* 아이콘 없는 도움말은 문장으로 흐른다. flex 로 두면 문장 속 <strong>·<code> 가 따로 칸을 차지해 글이 여러 칸으로 갈라진다 */
-.tk-help:not(:has(> .tk-icon, > svg)), .tk-error:not(:has(> .tk-icon, > svg)) { display: block; }
+/* 아이콘 없는 도움말은 문장으로 흐른다. flex 로 두면 문장 속 <strong>·<code> 가 따로 칸을 차지해 글이 여러 칸으로 갈라진다.
+   안내와 글자 수처럼 칸을 일부러 가르는 한 줄은 .tk-help--row 로 flex 를 되돌린다(앱이 specificity 를 올려 덮어쓸 필요가 없다) */
+:is(.tk-help, .tk-error):not(:has(> .tk-icon, > svg)):not(.tk-help--row) { display: block; }
+.tk-help--row { display: flex; justify-content: space-between; }
 .tk-error { color: var(--tk-color-text-danger); }
 .tk-error > .tk-icon { --tk-_icon: var(--tk-size-icon-sm); }
 
@@ -338,6 +340,8 @@
 :is(.tk-input, .tk-textarea):read-only:not(:disabled, select) { /* select 는 항상 read-only 로 맞아 점선·회색이 되던 것을 뺀다(맥락 도서관 검토 상태) */ background: var(--tk-color-surface-subtle); border-style: dashed; }
 .tk-input--sm, .tk-select--sm > :is(select, .tk-select__trigger) { --tk-_h: var(--tk-size-control-sm); }
 .tk-input--lg, .tk-select--lg > :is(select, .tk-select__trigger) { --tk-_h: var(--tk-size-control-lg); padding-inline: var(--tk-space-4); }
+/* 터치: 입력·선택은 시각 높이 자체를 44 로 올린다(input 은 ::after 를 못 가진다). 데스크톱 높이(sm 32·md 40·lg 48)는 그대로, lg 는 이미 44 이상이라 변하지 않는다 */
+@media (pointer: coarse) { .tk-input, .tk-select > select, .tk-select__trigger { height: max(var(--tk-_h), var(--tk-size-touch-target-min)); } }
 .tk-input--mono { font-family: var(--tk-font-family-mono); font-variant-ligatures: none; }
 
 .tk-textarea {
@@ -591,6 +595,8 @@
   font: var(--tk-font-weight-medium) var(--tk-font-size-sm) / var(--tk-font-line-height-snug) var(--tk-font-family-sans);
   transition: color var(--tk-motion-duration-fast) var(--tk-motion-easing-standard);
 }
+/* 터치: 라벨이 짧아도 누르는 폭은 44. 선택 표시선도 이 폭을 따른다(누르는 영역과 표시가 어긋나지 않게) */
+@media (pointer: coarse) { .tk-tab { min-inline-size: var(--tk-size-touch-target-min); justify-content: center; } }
 .tk-tab:hover { color: var(--tk-component-tabs-text-active); }
 .tk-tab[aria-selected="true"] { color: var(--tk-component-tabs-text-active); }
 .tk-tab::after {
@@ -1207,6 +1213,7 @@ a.tk-card, .tk-card--interactive { text-decoration: none; cursor: pointer; trans
 .tk-run__actions > :last-child:not(:first-child) { margin-left: auto; }
 /* 접힘: <details class="tk-run__more"> 로 단계·로그를 접는다. 끝난 카드는 기본으로 접힌다 */
 .tk-run__more > summary { display: inline-flex; align-items: center; gap: var(--tk-space-1); min-height: var(--tk-size-control-xs); cursor: pointer; list-style: none; color: var(--tk-color-text-secondary); font: var(--tk-font-weight-medium) var(--tk-font-size-sm) / 1 var(--tk-font-family-sans); border-radius: var(--tk-radius-sm); }
+@media (pointer: coarse) { .tk-run__more > summary { min-height: var(--tk-size-touch-target-min); } }
 .tk-run__more > summary::-webkit-details-marker, .tk-run__more > summary::before { display: none; }
 .tk-run__more > summary::after { content: ""; width: var(--tk-size-icon-sm); height: var(--tk-size-icon-sm); background: currentColor; transition: transform var(--tk-motion-duration-normal) var(--tk-motion-easing-standard);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;

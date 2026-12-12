@@ -113,6 +113,8 @@
   font: var(--tk-font-weight-medium) var(--tk-font-size-sm) / var(--tk-font-line-height-snug) var(--tk-font-family-sans);
   transition: color var(--tk-motion-duration-fast) var(--tk-motion-easing-standard);
 }
+/* 터치: 라벨이 짧아도 누르는 폭은 44. 선택 표시선도 이 폭을 따른다(누르는 영역과 표시가 어긋나지 않게) */
+@media (pointer: coarse) { .tk-tab { min-inline-size: var(--tk-size-touch-target-min); justify-content: center; } }
 .tk-tab:hover { color: var(--tk-component-tabs-text-active); }
 .tk-tab[aria-selected="true"] { color: var(--tk-component-tabs-text-active); }
 .tk-tab::after {

@@ -28,6 +28,7 @@
 .tk-run__actions > :last-child:not(:first-child) { margin-left: auto; }
 /* 접힘: <details class="tk-run__more"> 로 단계·로그를 접는다. 끝난 카드는 기본으로 접힌다 */
 .tk-run__more > summary { display: inline-flex; align-items: center; gap: var(--tk-space-1); min-height: var(--tk-size-control-xs); cursor: pointer; list-style: none; color: var(--tk-color-text-secondary); font: var(--tk-font-weight-medium) var(--tk-font-size-sm) / 1 var(--tk-font-family-sans); border-radius: var(--tk-radius-sm); }
+@media (pointer: coarse) { .tk-run__more > summary { min-height: var(--tk-size-touch-target-min); } }
 .tk-run__more > summary::-webkit-details-marker, .tk-run__more > summary::before { display: none; }
 .tk-run__more > summary::after { content: ""; width: var(--tk-size-icon-sm); height: var(--tk-size-icon-sm); background: currentColor; transition: transform var(--tk-motion-duration-normal) var(--tk-motion-easing-standard);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;

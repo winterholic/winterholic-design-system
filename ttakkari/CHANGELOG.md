@@ -1,5 +1,12 @@
 # Changelog — Ttakkari Design System
 
+## 1.3.9 — 2026-12-12
+
+화면별 검수(U15): 터치 영역과 과잉 규칙.
+- touch: `pointer: coarse` 에서 `.tk-tab` 의 최소 폭 44(선택 표시선도 이 폭), `.tk-input`·`.tk-select`(select·trigger)의 높이 최소 44(sm 32 포함), `.tk-run__more > summary` 최소 높이 44. 데스크톱 높이는 그대로다.
+- prose: `.tk-prose table` 의 `display: block` 을 `.tk-table-wrap` 직계 표에는 걸지 않는다. 래퍼 안 표가 내용 폭으로 줄어 머리 배경이 중간에서 끊기던 것.
+- form: 아이콘 없는 `.tk-help`·`.tk-error` 의 block 규칙은 그대로 두고 `.tk-help--row`(flex·양끝 정렬)를 추가했다. 안내+글자 수처럼 칸을 일부러 가르는 한 줄이 앱 CSS 의 specificity 올리기 없이 가로 배치를 되찾는다.
+
 ## 1.3.8 — 2026-12-12
 
 화면별 검수(U13)에서 나온 공통 결함.

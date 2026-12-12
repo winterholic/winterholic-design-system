@@ -476,7 +476,8 @@ const proseCss = `/* Ttakkari prose · 자동 생성. .${P}-prose 안의 문서 
 
 ${syntaxCss(`.${P}-prose pre`)}
 /* 표 */
-.${P}-prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: ${v('font.size.sm')}; line-height: ${v('font.line-height.relaxed')}; }
+/* 래퍼(.tk-table-wrap)가 가로 스크롤을 맡는 표는 table 로 둔다. 안에서 block 이면 내용 폭으로 줄어 머리 배경이 중간에서 끊긴다 */
+.${P}-prose table:not(.${P}-table-wrap > table) { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: ${v('font.size.sm')}; line-height: ${v('font.line-height.relaxed')}; }
 .${P}-prose th, .${P}-prose td { padding: ${v('space.2')} ${v('space.3')}; border-bottom: ${v('border-width.hairline')} solid ${v('color.border.subtle')}; text-align: left; vertical-align: top; }
 .${P}-prose th { font-weight: ${v('font.weight.medium')}; color: ${v('color.text.secondary')}; border-bottom-color: ${v('color.border.default')}; white-space: nowrap; }
 .${P}-prose td > code { white-space: nowrap; }

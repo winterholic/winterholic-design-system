@@ -63,7 +63,8 @@
 .tk-prose pre :is(.token.punctuation, .token.operator, .hljs-punctuation, .hljs-operator) { color: var(--tk-color-ink-punctuation); }
 
 /* 표 */
-.tk-prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: var(--tk-font-size-sm); line-height: var(--tk-font-line-height-relaxed); }
+/* 래퍼(.tk-table-wrap)가 가로 스크롤을 맡는 표는 table 로 둔다. 안에서 block 이면 내용 폭으로 줄어 머리 배경이 중간에서 끊긴다 */
+.tk-prose table:not(.tk-table-wrap > table) { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: var(--tk-font-size-sm); line-height: var(--tk-font-line-height-relaxed); }
 .tk-prose th, .tk-prose td { padding: var(--tk-space-2) var(--tk-space-3); border-bottom: var(--tk-border-width-hairline) solid var(--tk-color-border-subtle); text-align: left; vertical-align: top; }
 .tk-prose th { font-weight: var(--tk-font-weight-medium); color: var(--tk-color-text-secondary); border-bottom-color: var(--tk-color-border-default); white-space: nowrap; }
 .tk-prose td > code { white-space: nowrap; }
