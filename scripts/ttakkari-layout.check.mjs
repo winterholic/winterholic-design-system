@@ -72,6 +72,8 @@ const inPage = (opts) => {
   const { stress, long, touch, insets } = opts;
   const findSilentClip = window.__ttakkariLayoutFindSilentClip;
   const touchTargetFinding = window.__ttakkariLayoutTouchTargetFinding;
+  const fileButtonMismatch = window.__ttakkariLayoutFileButtonMismatch;
+  const tableViewportFinding = window.__ttakkariLayoutTableViewportFinding;
   if (typeof findSilentClip !== 'function') throw new Error('layout checker silent-clip policy was not installed');
   const vw = innerWidth, vh = innerHeight;
   const out = [];
@@ -367,7 +369,7 @@ for (const t of targets) {
         const page = await ctx.newPage();
         await page.addInitScript({ content: `window.__ttakkariLayoutFindSilentClip = ${findSilentClip.toString()};` });
         // 브라우저 안(inPage)에서는 Node 의 import 가 보이지 않는다. 터치 판정 함수와 그 보조 함수를 페이지에 함께 심는다
-        await page.addInitScript({ content: `(() => { const fmt = ${fmtSource}; const rectText = ${rectTextSource}; window.__ttakkariLayoutTouchTargetFinding = ${touchTargetFinding.toString()}; })();` });
+        await page.addInitScript({ content: `(() => { const fmt = ${fmtSource}; const rectText = ${rectTextSource}; window.__ttakkariLayoutTouchTargetFinding = ${touchTargetFinding.toString()}; window.__ttakkariLayoutFileButtonMismatch = ${fileButtonMismatch.toString()}; window.__ttakkariLayoutTableViewportFinding = ${tableViewportFinding.toString()}; })();` });
         const errors = [];
         page.on('pageerror', (e) => errors.push(String(e)));
         if (stub) await stub(ctx, page, base);
