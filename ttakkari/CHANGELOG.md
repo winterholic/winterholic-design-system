@@ -1,5 +1,12 @@
 # Changelog — Ttakkari Design System
 
+## 1.3.4 — 2026-12-12
+
+탭·링크 버튼·배지 공통 결함. 사용자 화면(Research Lab)에서 탭 줄이 세로로 끌리고 라벨 아래가 잘리며, `<button class="tk-link">` 가 회색 기본 버튼으로 나오고, 배지가 칸 폭까지 늘어났다.
+- `.tk-tablist`: 아래 선을 border 에서 안쪽 box-shadow 로, 표시선을 `bottom: 0` 으로 옮겨 헤어라인 두께의 세로 overflow 를 없앴다. `overflow-y: hidden`, `overscroll-behavior-x: contain` 추가. `.tk-tab` 줄 높이 1 → snug(한글 아래가 높이 경계에 붙던 문제). `.tk-tablist[data-fade]` 가장자리 흐림(`.tk-segmented--scroll` 과 같은 방식).
+- `button.tk-link`: 기본 버튼 모양 리셋(`:where(button).tk-link`).
+- `.tk-badge`: `width: fit-content; justify-self: start` 로 필요한 폭만 쓴다.
+
 ## 미출시 · 데스크톱 지침 보완 — 2026-10-17
 
 문서·에이전트 지침과 셸 CSS의 설명 주석을 수정했다. 컴포넌트 동작·토큰은 변경하지 않았다.

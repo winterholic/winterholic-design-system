@@ -5,6 +5,8 @@
 .tk-badge {
   --tk-_bg: var(--tk-color-status-neutral-bg); --tk-_fg: var(--tk-color-status-neutral-text); --tk-_border: var(--tk-color-status-neutral-border);
   display: inline-flex; align-items: center; gap: var(--tk-component-badge-gap); vertical-align: middle; flex: none; max-width: 100%;
+  /* grid 아이템·stretch 되는 flex 열에서 칸 폭까지 늘어나지 않고 글자에 필요한 폭만 쓴다 */
+  width: fit-content; justify-self: start;
   height: var(--tk-component-badge-height); padding-inline: var(--tk-component-badge-padding-x);
   border: var(--tk-border-width-hairline) solid var(--tk-_border); border-radius: var(--tk-component-badge-radius);
   background: var(--tk-_bg); color: var(--tk-_fg);

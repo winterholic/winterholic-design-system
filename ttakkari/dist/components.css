@@ -241,6 +241,10 @@
 .tk-button-group--fill > :is(.tk-button, a.tk-button) { flex: 1 1 0; }
 
 /* Link: 문장 안 링크(.tk-link)와 단독 링크(--standalone, 화살표 동반) */
+/* <button class="tk-link">: 브라우저 기본 버튼 모양(회색 배경·테두리·안쪽 여백)을 지우고 문장 안 링크와 같게 보이게 한다 */
+/* :where 로 특이도를 .tk-link 와 같게 둬서 --standalone 의 font-weight 가 이긴다 */
+:where(button).tk-link { appearance: none; background: none; border: 0; padding: 0; margin: 0; font-family: inherit; font-size: inherit; line-height: inherit; text-align: start; cursor: pointer; }
+
 .tk-link {
   color: var(--tk-color-text-link); text-decoration: underline; text-decoration-thickness: from-font; text-underline-offset: 0.2em;
   text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
@@ -537,22 +541,29 @@
 /* Tabs: role="tablist"/"tab"/"tabpanel". 같은 화면 안 내용 전환(결과물 상세의 미리보기·정보·기록). 화면 이동이면 Nav */
 .tk-tablist {
   display: flex; gap: var(--tk-component-tabs-gap);
-  border-bottom: var(--tk-border-width-hairline) solid var(--tk-component-tabs-border);
-  overflow-x: auto; scrollbar-width: none;
+  /* 아래 선은 border 가 아니라 안쪽 box-shadow 로 그린다. 선택 표시선이 border 자리(-hairline)로 삐져나오면 헤어라인 두께만큼 세로 overflow 가 생겨
+     overflow-x:auto 가 만든 세로 스크롤이 탭 줄을 끌어내리고 라벨 아래가 잘렸다. 이제 잘릴 것이 없어 overflow-y 를 닫을 수 있다.
+     touch-action 은 건드리지 않는다(pan-x 는 본문 세로 스크롤을 막는다) */
+  box-shadow: inset 0 calc(-1 * var(--tk-border-width-hairline)) 0 var(--tk-component-tabs-border);
+  overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none;
 }
+/* 가로로 잘린 쪽 가장자리를 흐려 옆에 더 있다는 단서를 준다(.tk-segmented--scroll 과 같은 방식). data-fade 는 앱(TabList)이 붙인다 */
+.tk-tablist[data-fade~="end"] { -webkit-mask-image: linear-gradient(to right, currentColor calc(100% - var(--tk-space-8)), transparent); mask-image: linear-gradient(to right, currentColor calc(100% - var(--tk-space-8)), transparent); }
+.tk-tablist[data-fade~="start"] { -webkit-mask-image: linear-gradient(to left, currentColor calc(100% - var(--tk-space-8)), transparent); mask-image: linear-gradient(to left, currentColor calc(100% - var(--tk-space-8)), transparent); }
+.tk-tablist[data-fade~="start"][data-fade~="end"] { -webkit-mask-image: linear-gradient(to right, transparent, currentColor var(--tk-space-8), currentColor calc(100% - var(--tk-space-8)), transparent); mask-image: linear-gradient(to right, transparent, currentColor var(--tk-space-8), currentColor calc(100% - var(--tk-space-8)), transparent); }
 .tk-tablist::-webkit-scrollbar { display: none; }
 .tk-tablist--fill > .tk-tab { flex: 1 1 0; justify-content: center; }
 .tk-tab {
   position: relative; flex: none; display: inline-flex; align-items: center; gap: var(--tk-space-2);
   height: var(--tk-component-tabs-height); padding: 0; margin: 0;
   border: 0; background: none; cursor: pointer; color: var(--tk-component-tabs-text);
-  font: var(--tk-font-weight-medium) var(--tk-font-size-sm) / 1 var(--tk-font-family-sans);
+  font: var(--tk-font-weight-medium) var(--tk-font-size-sm) / var(--tk-font-line-height-snug) var(--tk-font-family-sans);
   transition: color var(--tk-motion-duration-fast) var(--tk-motion-easing-standard);
 }
 .tk-tab:hover { color: var(--tk-component-tabs-text-active); }
 .tk-tab[aria-selected="true"] { color: var(--tk-component-tabs-text-active); }
 .tk-tab::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: calc(-1 * var(--tk-border-width-hairline));
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0;
   height: var(--tk-component-tabs-indicator); background: var(--tk-component-tabs-indicator-color);
   transform: scaleX(0); transition: transform var(--tk-motion-duration-fast) var(--tk-motion-easing-standard);
 }
@@ -751,6 +762,8 @@
 .tk-badge {
   --tk-_bg: var(--tk-color-status-neutral-bg); --tk-_fg: var(--tk-color-status-neutral-text); --tk-_border: var(--tk-color-status-neutral-border);
   display: inline-flex; align-items: center; gap: var(--tk-component-badge-gap); vertical-align: middle; flex: none; max-width: 100%;
+  /* grid 아이템·stretch 되는 flex 열에서 칸 폭까지 늘어나지 않고 글자에 필요한 폭만 쓴다 */
+  width: fit-content; justify-self: start;
   height: var(--tk-component-badge-height); padding-inline: var(--tk-component-badge-padding-x);
   border: var(--tk-border-width-hairline) solid var(--tk-_border); border-radius: var(--tk-component-badge-radius);
   background: var(--tk-_bg); color: var(--tk-_fg);
