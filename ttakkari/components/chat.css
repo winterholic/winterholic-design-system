@@ -59,6 +59,15 @@
 /* Caret: 스트리밍 중인 본문 끝의 민트 블록. 깜빡이지 않는다(정지). 끝나면 제거 */
 .tk-caret { display: inline-block; width: 0.5em; height: 1.1em; margin-left: var(--tk-space-0-5); vertical-align: text-bottom; border-radius: var(--tk-radius-xs); background: var(--tk-color-agent-live); }
 
+/* Typing: 본문 아래 점 셋이 차례로 오른다. 응답이 아직 이어지는 중임을 알린다. 문단 밖에 놓이는 caret 은 글 끝에 붙지 않아 홀로 떠 보였다.
+   글자는 .tk-sr-only 로 읽힌다. 움직임을 줄인 환경에서는 정지한 점 셋이다 */
+.tk-typing { display: flex; align-items: center; gap: var(--tk-space-1); height: var(--tk-space-4); margin-top: var(--tk-space-1); }
+.tk-typing > i { width: var(--tk-space-1-5); height: var(--tk-space-1-5); border-radius: var(--tk-radius-full); background: var(--tk-color-agent-live); opacity: 0.35; animation: tk-typing calc(var(--tk-motion-duration-slow) * 5) var(--tk-motion-easing-standard) infinite; }
+.tk-typing > i:nth-of-type(2) { animation-delay: calc(var(--tk-motion-duration-slow) * 0.6); }
+.tk-typing > i:nth-of-type(3) { animation-delay: calc(var(--tk-motion-duration-slow) * 1.2); }
+@keyframes tk-typing { 0%, 60%, 100% { opacity: 0.35; transform: translateY(0); } 30% { opacity: 1; transform: translateY(calc(-1 * var(--tk-space-0-5))); } }
+@media (prefers-reduced-motion: reduce) { .tk-typing > i { animation: none; opacity: 0.7; } }
+
 /* Jump: 위로 스크롤해 읽는 중에 새 메시지가 오면 아래에 뜨는 '최신으로' */
 .tk-jump {
   position: sticky; bottom: var(--tk-space-3); z-index: var(--tk-z-index-raised); align-self: center;

@@ -1857,6 +1857,38 @@
   },
   {
     "mode": "light",
+    "fg": "color.border.input",
+    "bg": "color.surface.default",
+    "ratio": 3.47,
+    "min": 3,
+    "pass": true
+  },
+  {
+    "mode": "light",
+    "fg": "color.border.input",
+    "bg": "color.surface.subtle",
+    "ratio": 3.06,
+    "min": 3,
+    "pass": true
+  },
+  {
+    "mode": "light",
+    "fg": "color.border.input",
+    "bg": "color.surface.canvas",
+    "ratio": 3.14,
+    "min": 3,
+    "pass": true
+  },
+  {
+    "mode": "light",
+    "fg": "color.border.input",
+    "bg": "color.surface.raised",
+    "ratio": 3.47,
+    "min": 3,
+    "pass": true
+  },
+  {
+    "mode": "light",
     "fg": "color.border.brand",
     "bg": "color.surface.default",
     "ratio": 5.27,
@@ -3892,6 +3924,38 @@
     "fg": "color.border.strong",
     "bg": "color.surface.raised",
     "ratio": 4.23,
+    "min": 3,
+    "pass": true
+  },
+  {
+    "mode": "dark",
+    "fg": "color.border.input",
+    "bg": "color.surface.default",
+    "ratio": 3.62,
+    "min": 3,
+    "pass": true
+  },
+  {
+    "mode": "dark",
+    "fg": "color.border.input",
+    "bg": "color.surface.subtle",
+    "ratio": 3.83,
+    "min": 3,
+    "pass": true
+  },
+  {
+    "mode": "dark",
+    "fg": "color.border.input",
+    "bg": "color.surface.canvas",
+    "ratio": 4.2,
+    "min": 3,
+    "pass": true
+  },
+  {
+    "mode": "dark",
+    "fg": "color.border.input",
+    "bg": "color.surface.raised",
+    "ratio": 3.09,
     "min": 3,
     "pass": true
   },

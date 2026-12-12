@@ -241,6 +241,12 @@
   --tk-_fg: var(--tk-color-action-disabled-text); --tk-_border: var(--tk-color-action-disabled-border);
   cursor: not-allowed;
 }
+/* primary 는 비활성이어도 브랜드 색을 지킨다. 회색이 되면 화면에서 가장 약한 컨트롤이 주 행동 자리에 앉는다.
+   브랜드 색 75% 를 바탕과 섞은 면 위의 흰 글자는 3.37:1(라이트), 켜진 상태(5.4:1)보다 분명히 옅다. 비활성 안내는 cursor·aria-disabled 가 맡는다(WCAG 1.4.3 비활성 제외) */
+:is(.tk-button--primary, .tk-icon-button--primary):is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) {
+  --tk-_bg: color-mix(in srgb, var(--tk-color-action-primary-bg) 75%, var(--tk-color-surface-canvas)); --tk-_bg-hover: var(--tk-_bg); --tk-_bg-active: var(--tk-_bg);
+  --tk-_fg: var(--tk-color-action-primary-text); --tk-_border: var(--tk-_bg);
+}
 :is(.tk-button--ghost, .tk-icon-button:not(.tk-icon-button--secondary, .tk-icon-button--primary)):is(:disabled, [aria-disabled="true"]) { --tk-_bg: transparent; --tk-_bg-hover: transparent; --tk-_bg-active: transparent; --tk-_border: transparent; }
 
 /* 로딩: 폭을 유지한 채 라벨 자리에 스피너. aria-busy="true" + disabled 를 함께 건다 */
@@ -431,6 +437,7 @@
 /* Segmented: 2~4개의 짧은 상호 배타 옵션(보기 방식·정렬). 네이티브 라디오를 숨겨 키보드 동작을 그대로 쓴다 */
 .tk-segmented {
   --tk-_h: var(--tk-component-segmented-height);
+  box-sizing: border-box; height: var(--tk-_h);
   display: inline-flex; align-self: flex-start; width: fit-content; max-width: 100%; gap: var(--tk-space-0-5); padding: var(--tk-component-segmented-padding);
   border-radius: var(--tk-component-segmented-radius); background: var(--tk-component-segmented-track);
   border: var(--tk-border-width-hairline) solid var(--tk-color-border-subtle);
@@ -451,7 +458,7 @@
 .tk-segmented--block.tk-segmented--scroll > label { flex: 1 0 auto; }
 .tk-segmented > label { /* lint-ok: 짧은 선택지 라벨. 줄바꿈하면 높이가 달라진다 */
   box-sizing: border-box; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--tk-space-1-5); min-width: 0;
-  height: calc(var(--tk-_h) - 2 * var(--tk-component-segmented-padding)); padding-inline: var(--tk-space-3);
+  height: calc(var(--tk-_h) - 2 * (var(--tk-component-segmented-padding) + var(--tk-border-width-hairline))); padding-inline: var(--tk-space-3);
   border-radius: calc(var(--tk-component-segmented-radius) - var(--tk-component-segmented-padding));
   color: var(--tk-color-text-secondary); font: var(--tk-font-weight-medium) var(--tk-font-size-sm) / 1 var(--tk-font-family-sans);
   cursor: pointer; white-space: nowrap;
@@ -497,10 +504,12 @@
 /* 제목: 한 줄 + 아래 메타 한 줄(세션 상태·연결). 남는 폭을 전부 쓰고 넘치면 말줄임 */
 .tk-header__title { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: var(--tk-space-0-5); padding-inline: var(--tk-space-1); }
 .tk-header__title > :first-child { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--tk-color-text-primary); font: var(--tk-font-weight-semibold) var(--tk-font-size-md) / var(--tk-font-line-height-snug) var(--tk-font-family-sans); }
-.tk-header__meta { display: flex; align-items: center; gap: var(--tk-space-1-5); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--tk-color-text-tertiary); font: var(--tk-font-weight-regular) var(--tk-font-size-xs) / var(--tk-font-line-height-normal) var(--tk-font-family-sans); }
+.tk-header__meta { display: flex; align-items: center; gap: var(--tk-space-1-5); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--tk-color-text-tertiary); font: var(--tk-font-weight-regular) var(--tk-font-size-xs) / var(--tk-font-line-height-snug) var(--tk-font-family-sans); }
 /* 메타가 글자 하나일 때: flex 상자 자체에는 text-overflow 가 먹지 않아(WebKit) 말줄임 없이 잘린다. 글자는 이 span 에 담는다 */
 .tk-header__meta > .tk-header__meta-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tk-header__actions { display: flex; align-items: center; gap: var(--tk-space-1); margin-left: auto; flex: none; }
+/* .tk-segmented 는 align-self: flex-start 라 헤더 행동 줄에서 위로 붙어 옆 아이콘 버튼과 중심이 어긋났다(개인/회사 전환, 중심 -4px). 헤더 안에서는 항상 가운데 */
+.tk-header__actions > * { align-self: center; }
 .tk-header__menu { display: inline-flex; }
 @media (min-width: 1024px) { .tk-header__menu { display: none; } }
 
@@ -1107,6 +1116,15 @@ a.tk-card, .tk-card--interactive { text-decoration: none; cursor: pointer; trans
 /* Caret: 스트리밍 중인 본문 끝의 민트 블록. 깜빡이지 않는다(정지). 끝나면 제거 */
 .tk-caret { display: inline-block; width: 0.5em; height: 1.1em; margin-left: var(--tk-space-0-5); vertical-align: text-bottom; border-radius: var(--tk-radius-xs); background: var(--tk-color-agent-live); }
 
+/* Typing: 본문 아래 점 셋이 차례로 오른다. 응답이 아직 이어지는 중임을 알린다. 문단 밖에 놓이는 caret 은 글 끝에 붙지 않아 홀로 떠 보였다.
+   글자는 .tk-sr-only 로 읽힌다. 움직임을 줄인 환경에서는 정지한 점 셋이다 */
+.tk-typing { display: flex; align-items: center; gap: var(--tk-space-1); height: var(--tk-space-4); margin-top: var(--tk-space-1); }
+.tk-typing > i { width: var(--tk-space-1-5); height: var(--tk-space-1-5); border-radius: var(--tk-radius-full); background: var(--tk-color-agent-live); opacity: 0.35; animation: tk-typing calc(var(--tk-motion-duration-slow) * 5) var(--tk-motion-easing-standard) infinite; }
+.tk-typing > i:nth-of-type(2) { animation-delay: calc(var(--tk-motion-duration-slow) * 0.6); }
+.tk-typing > i:nth-of-type(3) { animation-delay: calc(var(--tk-motion-duration-slow) * 1.2); }
+@keyframes tk-typing { 0%, 60%, 100% { opacity: 0.35; transform: translateY(0); } 30% { opacity: 1; transform: translateY(calc(-1 * var(--tk-space-0-5))); } }
+@media (prefers-reduced-motion: reduce) { .tk-typing > i { animation: none; opacity: 0.7; } }
+
 /* Jump: 위로 스크롤해 읽는 중에 새 메시지가 오면 아래에 뜨는 '최신으로' */
 .tk-jump {
   position: sticky; bottom: var(--tk-space-3); z-index: var(--tk-z-index-raised); align-self: center;
@@ -1372,6 +1390,11 @@ a.tk-card, .tk-card--interactive { text-decoration: none; cursor: pointer; trans
 .tk-filterbar { display: flex; flex-direction: column; gap: var(--tk-space-2); padding-block: var(--tk-space-3); }
 .tk-filterbar__row { display: flex; align-items: center; gap: var(--tk-space-2); min-width: 0; }
 .tk-filterbar__row > .tk-input-wrap { flex: 1 1 auto; }
+/* 도구줄: 한 줄에 놓인 검색 입력·세그먼트·선택·버튼은 같은 높이(control-md)다. 세그먼트(32)와 입력(40)이 섞여 줄마다 들쭉날쭉하던 문제.
+   .tk-filterbar__row 는 이미 이 줄이고, 필터 상자가 없는 화면의 도구줄은 .tk-controlbar 를 쓴다. 입력·선택·버튼의 기본이 이미 40 이라 세그먼트만 올린다. */
+.tk-controlbar { display: flex; align-items: center; flex-wrap: wrap; gap: var(--tk-space-2); min-width: 0; }
+:is(.tk-filterbar__row, .tk-controlbar) > .tk-segmented:not(.tk-segmented--lg) { --tk-_h: var(--tk-size-control-md); }
+:is(.tk-filterbar__row, .tk-controlbar) > .tk-segmented { align-self: center; }
 .tk-filterbar__count { color: var(--tk-color-text-tertiary); font: var(--tk-font-weight-regular) var(--tk-font-size-xs) / var(--tk-font-line-height-normal) var(--tk-font-family-sans); }
 
 /* Selection bar: 여러 개를 고른 뒤의 행동(다운로드·보관함에 담기·보내기). 모바일은 탭바 위에 뜬다 */
@@ -2061,6 +2084,32 @@ th[aria-sort="descending"] > .tk-datatable__sort::after { content: "↓"; color:
 .tk-screen__body:focus-visible { outline-offset: calc(-1 * var(--tk-focus-ring-width)); }
 .tk-screen__head { display: flex; flex-direction: column; gap: var(--tk-space-1); padding-block: var(--tk-space-5) var(--tk-space-2); }
 .tk-screen__head > * { margin: 0; }
+/* 헤더 제목은 같은 화면 본문 컨테이너의 폭·안쪽 여백을 따른다(데스크톱). 본문은 가운데 정렬인데 제목만 메인 영역 왼쪽 끝에 붙어 축이 둘이 되던 문제.
+   채팅·분할 작업 공간처럼 본문이 컨테이너 없이 전체 폭을 쓰는 화면은 조건에 걸리지 않아 그대로 전체 폭이다.
+   컨테이너 최대 폭은 변형마다 다르므로 같은 변형을 :has 로 읽는다(기본값은 :where 로 특이도 0 이라 변형 규칙이 항상 이긴다). 제목 상자 안쪽 여백(space-1)만큼 덜어 글자 시작선이 본문 글자 시작선과 같다. */
+@media (min-width: 1024px) {
+  :where(.tk-screen:has(> .tk-screen__body > .tk-container), .tk-screen:has(> .tk-split:not([data-open]) > .tk-split__pane--primary > .tk-screen__body > .tk-container)) > .tk-header > .tk-header__inner {
+    --tk-_hmax: var(--tk-size-container-xl);
+    max-width: var(--tk-_hmax); margin-inline: auto;
+    padding-inline: calc(var(--tk-size-layout-page-gutter-lg) - var(--tk-space-1));
+  }
+  .tk-screen:has(> .tk-screen__body > .tk-container--prose) > .tk-header > .tk-header__inner,
+  .tk-screen:has(> .tk-split:not([data-open]) > .tk-split__pane--primary > .tk-screen__body > .tk-container--prose) > .tk-header > .tk-header__inner { --tk-_hmax: calc(var(--tk-size-container-prose) + 2 * var(--tk-size-layout-page-gutter-lg)); }
+  .tk-screen:has(> .tk-screen__body > .tk-container--sm) > .tk-header > .tk-header__inner,
+  .tk-screen:has(> .tk-split:not([data-open]) > .tk-split__pane--primary > .tk-screen__body > .tk-container--sm) > .tk-header > .tk-header__inner { --tk-_hmax: var(--tk-size-container-sm); }
+  .tk-screen:has(> .tk-screen__body > .tk-container--md) > .tk-header > .tk-header__inner,
+  .tk-screen:has(> .tk-split:not([data-open]) > .tk-split__pane--primary > .tk-screen__body > .tk-container--md) > .tk-header > .tk-header__inner { --tk-_hmax: var(--tk-size-container-md); }
+  .tk-screen:has(> .tk-screen__body > .tk-container--lg) > .tk-header > .tk-header__inner,
+  .tk-screen:has(> .tk-split:not([data-open]) > .tk-split__pane--primary > .tk-screen__body > .tk-container--lg) > .tk-header > .tk-header__inner { --tk-_hmax: var(--tk-size-container-lg); }
+  .tk-screen:has(> .tk-screen__body > .tk-container--full) > .tk-header > .tk-header__inner,
+  .tk-screen:has(> .tk-split:not([data-open]) > .tk-split__pane--primary > .tk-screen__body > .tk-container--full) > .tk-header > .tk-header__inner { --tk-_hmax: none; }
+  .tk-screen:has(> .tk-screen__body > .tk-container--thread) > .tk-header > .tk-header__inner,
+  .tk-screen:has(> .tk-split:not([data-open]) > .tk-split__pane--primary > .tk-screen__body > .tk-container--thread) > .tk-header > .tk-header__inner { --tk-_hmax: calc(var(--tk-size-container-thread) + 2 * var(--tk-size-layout-page-gutter)); }
+  /* 결과물 패널이 열린 분할 화면의 전체 폭 본문은 왼쪽 끝이 메인 왼쪽 끝이라, 가운데 정렬 없이 안쪽 여백만 맞춘다 */
+  .tk-screen:has(> .tk-split > .tk-split__pane--primary > .tk-screen__body > .tk-container--full) > .tk-header > .tk-header__inner { padding-inline: calc(var(--tk-size-layout-page-gutter-lg) - var(--tk-space-1)); }
+  .tk-screen:has(> .tk-screen__body > .tk-container--thread) > .tk-header > .tk-header__inner { padding-inline: calc(var(--tk-size-layout-page-gutter) - var(--tk-space-1)); }
+  .tk-screen:has(> .tk-split:not([data-open]) > .tk-split__pane--primary > .tk-screen__body > .tk-container--thread) > .tk-header > .tk-header__inner { padding-inline: calc(var(--tk-size-layout-page-gutter) - var(--tk-space-1)); }
+}
 
 /* Split: 채팅 | 작업 공간. xl 이상 기본 노출, lg 에서는 결과물을 열었을 때만. 손잡이는 role="separator"(키보드 ←→) */
 .tk-split { display: flex; flex: 1 1 auto; min-width: 0; min-height: 0; }

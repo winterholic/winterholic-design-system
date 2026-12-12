@@ -16,7 +16,7 @@
     "input": {
       "radius":       { "$value": "{radius.md}", "$type": "dimension" },
       "bg":           { "$value": "{color.surface.default}", "$type": "color" },
-      "border":       { "$value": "{color.border.strong}", "$type": "color" },
+      "border":       { "$value": "{color.border.input}", "$type": "color" },
       "border-hover": { "$value": "{color.text.tertiary}", "$type": "color" },
       "border-focus": { "$value": "{color.border.focus}", "$type": "color" },
       "border-error": { "$value": "{color.border.danger}", "$type": "color" },

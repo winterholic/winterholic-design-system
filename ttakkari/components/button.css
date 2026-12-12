@@ -75,6 +75,12 @@
   --tk-_fg: var(--tk-color-action-disabled-text); --tk-_border: var(--tk-color-action-disabled-border);
   cursor: not-allowed;
 }
+/* primary 는 비활성이어도 브랜드 색을 지킨다. 회색이 되면 화면에서 가장 약한 컨트롤이 주 행동 자리에 앉는다.
+   브랜드 색 75% 를 바탕과 섞은 면 위의 흰 글자는 3.37:1(라이트), 켜진 상태(5.4:1)보다 분명히 옅다. 비활성 안내는 cursor·aria-disabled 가 맡는다(WCAG 1.4.3 비활성 제외) */
+:is(.tk-button--primary, .tk-icon-button--primary):is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) {
+  --tk-_bg: color-mix(in srgb, var(--tk-color-action-primary-bg) 75%, var(--tk-color-surface-canvas)); --tk-_bg-hover: var(--tk-_bg); --tk-_bg-active: var(--tk-_bg);
+  --tk-_fg: var(--tk-color-action-primary-text); --tk-_border: var(--tk-_bg);
+}
 :is(.tk-button--ghost, .tk-icon-button:not(.tk-icon-button--secondary, .tk-icon-button--primary)):is(:disabled, [aria-disabled="true"]) { --tk-_bg: transparent; --tk-_bg-hover: transparent; --tk-_bg-active: transparent; --tk-_border: transparent; }
 
 /* 로딩: 폭을 유지한 채 라벨 자리에 스피너. aria-busy="true" + disabled 를 함께 건다 */

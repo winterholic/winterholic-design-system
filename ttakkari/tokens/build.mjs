@@ -160,6 +160,7 @@ const PAIRS = [
   ...SURFACES.map((s) => ['color.interactive.focus-ring', `color.surface.${s}`, 3]),
   ['color.interactive.selected-text', 'color.interactive.selected-bg', 4.5],
   ...['default', 'subtle', 'canvas', 'raised'].map((s) => ['color.border.strong', `color.surface.${s}`, 3]),
+  ...['default', 'subtle', 'canvas', 'raised'].map((s) => ['color.border.input', `color.surface.${s}`, 3]),
   ['color.border.brand', 'color.surface.default', 3],
   ['color.border.danger', 'color.surface.default', 3],
   ['color.text.primary', 'color.interactive.selection', 4.5],

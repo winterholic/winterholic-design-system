@@ -1,5 +1,17 @@
 # Changelog — Ttakkari Design System
 
+## 1.3.8 — 2026-12-12
+
+화면별 검수(U13)에서 나온 공통 결함.
+- app: 데스크톱에서 `.tk-header__inner` 가 같은 화면 본문 컨테이너(`.tk-screen__body > .tk-container*`)의 최대 폭·안쪽 여백을 따른다(`:has`). 본문은 가운데인데 제목만 메인 영역 왼쪽 끝에 붙던 축 불일치. 컨테이너가 없는 전체 폭 화면(채팅·분할)은 그대로다.
+- navigation: `.tk-header__meta` 줄 높이 normal → snug. 제목+부제 두 줄이 헤더 안에서 아이콘 중심보다 1px 위로 쏠리던 것(잉크 기준 -1.0 → 0.0~0.3).
+- navigation: `.tk-header__actions > *` 를 가운데 정렬한다. 헤더 안 세그먼트(개인/회사 전환)가 `align-self: flex-start` 라 옆 아이콘 버튼보다 위에 붙던 것.
+- button: primary 비활성이 회색이 아니라 브랜드 색 75% 면 + 흰 글자(3.37:1)로 남는다. 회색이 되면 가장 약한 컨트롤이 주 행동 자리에 앉았다. secondary·ghost·danger 비활성은 그대로.
+- token: `color.border.input` 추가. 다크 입력 테두리를 #808B8E → #6A7477(3.09:1 이상, 모든 면 위 3:1 계약 검사에 포함)로 한 단계 가볍게. 라이트는 캔버스 위 3.14:1 로 한계라 그대로.
+- form: `.tk-segmented` 를 border-box 로 두어 `--tk-_h` 가 바깥 높이다(34 → 32, lg 42 → 40). 입력·선택(40)과 lg 가 정확히 같다.
+- chat: `.tk-typing`(점 셋) 추가. 스트리밍 중 문단 밖에 놓인 `.tk-caret` 이 글 끝에 붙지 않고 홀로 뜨던 것을 대체한다(caret 은 남겨 둔다).
+- artifact: `.tk-controlbar` 추가, `.tk-filterbar__row` 와 함께 안의 세그먼트(기본)를 control-md(40)로 맞춘다.
+
 ## 1.3.7 — 2026-12-12
 
 - 메타 구분점(`.tk-list__meta`·`.tk-run__meta`·`.tk-artifact-card__meta`)을 앞 항목 뒤(`::after`)로 옮겼다. 줄이 바뀌어도 새 줄이 "·" 로 시작하지 않는다. 배지 양옆 무점 규칙은 동치로 옮겼다.

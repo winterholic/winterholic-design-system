@@ -39,6 +39,7 @@ module.exports = {
           "subtle": "var(--tk-color-border-subtle)",
           "default": "var(--tk-color-border-default)",
           "strong": "var(--tk-color-border-strong)",
+          "input": "var(--tk-color-border-input)",
           "brand": "var(--tk-color-border-brand)",
           "focus": "var(--tk-color-border-focus)",
           "agent": "var(--tk-color-border-agent)",

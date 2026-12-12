@@ -1797,6 +1797,11 @@ export const tokens = {
         "value": "#828C87",
         "dark": "#808B8E"
       },
+      "input": {
+        "var": "var(--tk-color-border-input)",
+        "value": "#828C87",
+        "dark": "#6A7477"
+      },
       "brand": {
         "var": "var(--tk-color-border-brand)",
         "value": "#296EB4",
@@ -2899,7 +2904,7 @@ export const tokens = {
       "border": {
         "var": "var(--tk-component-input-border)",
         "value": "#828C87",
-        "dark": "#808B8E"
+        "dark": "#6A7477"
       },
       "border-hover": {
         "var": "var(--tk-component-input-border-hover)",

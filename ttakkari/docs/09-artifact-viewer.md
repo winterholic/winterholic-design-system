@@ -60,6 +60,7 @@
 
 ### Filter bar · Selection bar · Tree · Detail
 - `.tk-filterbar`(`role="search"`): 검색(`.tk-input-wrap`) + 정렬 Select(md 이상) + 칩 줄 + 결과 수(`__count`, `role="status"`).
+- 도구줄(`.tk-filterbar__row`, 필터 상자가 없으면 `.tk-controlbar`): 한 줄의 검색·세그먼트·선택·버튼은 모두 control-md(40). 세그먼트는 바깥 높이가 `--tk-_h` 라 입력과 같다.
 - `.tk-selectionbar`(`data-tk-selectionbar`): 여러 개를 고르면 화면 아래 떠오른다. "n개 선택" + 다운로드 · 작업 공간에 담기 · 보내기(primary sm) · 해제. 범위는 `data-tk-select-scope`, 체크박스는 `input[data-tk-select]`.
 - `.tk-tree`: 원격 파일 탐색의 허용된 위치(데스크톱 사이드바). 현재 폴더 `aria-current`. 별도 정책 폴더는 뒤에 배지.
 - `.tk-detail`: 결과물 상세(보관함 오른쪽 패널 400·모바일 시트). 미리보기 썸네일(4:3) → 이름 + 배지 줄 → 행동(열기 primary · 다운로드 · 더보기) → 탭(정보 | 기록). 정보 탭은 `dl.tk-meta`: Artifact ID · 형식(MIME) · 크기 · SHA-256 · 원본 위치 · 만든 작업 · 만든 시각 · 보존 · 반출 정책. 기록 탭은 다운로드·반출 감사 로그.

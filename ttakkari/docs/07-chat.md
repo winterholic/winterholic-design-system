@@ -69,6 +69,8 @@
 ```html
 <p class="tk-thinking"><span class="tk-dot tk-dot--live" aria-hidden="true"></span>파일을 찾는 중<span class="tk-thinking__detail">· ~/Documents 412개</span></p>
 <p>…지금까지 받은 글…<span class="tk-caret" aria-hidden="true"></span></p>
+
+문단 밖(마크다운 블록 뒤)에서 이어짐을 알릴 때는 caret 대신 `.tk-typing`(`<span class="tk-typing"><i aria-hidden></i><i aria-hidden></i><i aria-hidden></i><span class="tk-sr-only">답을 쓰는 중</span></span>`)을 본문 아래에 둔다. caret 이 글 끝에 붙지 못하고 홀로 떠 보이던 경우다. 점 셋은 본문이 이미 와 있고 상태 배지가 무엇을 하는지 말해 줄 때만 쓴다. 첫 글자 전에는 위 `.tk-thinking` 한 줄이다(말없이 도는 점은 쓰지 않는다).
 ```
 - 첫 글자가 오기 전: **무엇을 하는지** 한 줄. 말없이 도는 점 세 개를 쓰지 않는다. 에이전트가 단계를 알려주면 그 이름, 모르면 "생각하는 중".
 - 스트리밍 중: 본문 끝 민트 블록(깜빡이지 않는다). 끝나면 지운다.

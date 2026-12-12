@@ -81,6 +81,11 @@
 .tk-filterbar { display: flex; flex-direction: column; gap: var(--tk-space-2); padding-block: var(--tk-space-3); }
 .tk-filterbar__row { display: flex; align-items: center; gap: var(--tk-space-2); min-width: 0; }
 .tk-filterbar__row > .tk-input-wrap { flex: 1 1 auto; }
+/* 도구줄: 한 줄에 놓인 검색 입력·세그먼트·선택·버튼은 같은 높이(control-md)다. 세그먼트(32)와 입력(40)이 섞여 줄마다 들쭉날쭉하던 문제.
+   .tk-filterbar__row 는 이미 이 줄이고, 필터 상자가 없는 화면의 도구줄은 .tk-controlbar 를 쓴다. 입력·선택·버튼의 기본이 이미 40 이라 세그먼트만 올린다. */
+.tk-controlbar { display: flex; align-items: center; flex-wrap: wrap; gap: var(--tk-space-2); min-width: 0; }
+:is(.tk-filterbar__row, .tk-controlbar) > .tk-segmented:not(.tk-segmented--lg) { --tk-_h: var(--tk-size-control-md); }
+:is(.tk-filterbar__row, .tk-controlbar) > .tk-segmented { align-self: center; }
 .tk-filterbar__count { color: var(--tk-color-text-tertiary); font: var(--tk-font-weight-regular) var(--tk-font-size-xs) / var(--tk-font-line-height-normal) var(--tk-font-family-sans); }
 
 /* Selection bar: 여러 개를 고른 뒤의 행동(다운로드·보관함에 담기·보내기). 모바일은 탭바 위에 뜬다 */

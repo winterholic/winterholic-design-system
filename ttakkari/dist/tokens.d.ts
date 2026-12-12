@@ -361,6 +361,7 @@ export declare const tokens: {
       subtle: { var: string; value: string; dark?: unknown };
       default: { var: string; value: string; dark?: unknown };
       strong: { var: string; value: string; dark?: unknown };
+      input: { var: string; value: string; dark?: unknown };
       brand: { var: string; value: string; dark?: unknown };
       focus: { var: string; value: string; dark?: unknown };
       agent: { var: string; value: string; dark?: unknown };

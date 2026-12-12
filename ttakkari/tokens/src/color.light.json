@@ -43,6 +43,7 @@
       "subtle":  { "$value": "{seed.surface-muted}", "$description": "행 구분(목록·로그·표 행 사이)" },
       "default": { "$value": "{seed.border}",        "$description": "카드·패널·헤더 하단선·뷰어 경계. 장식 선(3:1 요구 없음). 시드 --border" },
       "strong":  { "$value": "{sage.500}",           "$description": "입력·체크박스·라디오 외곽. 컴포넌트 경계라 3:1" },
+      "input":   { "$value": "{sage.500}",           "$description": "입력·선택 상자 외곽. 라이트는 3:1 한계(캔버스 위 3.14)라 strong 과 같다. 다크만 한 단계 가볍다" },
       "brand":   { "$value": "{brand.blue}",         "$description": "선택·활성 표시(선택된 결과물·활성 탭 밑줄)" },
       "focus":   { "$value": "{brand.blue}" },
       "agent":   { "$value": "{mint.500}",           "$description": "에이전트 강조 선(방금 도착한 결과물·실행 중 카드). 3:1" },

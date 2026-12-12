@@ -254,6 +254,7 @@
   --tk-color-border-subtle: #E9ECE8;
   --tk-color-border-default: #D6DCD7;
   --tk-color-border-strong: #828C87;
+  --tk-color-border-input: #828C87;
   --tk-color-border-brand: #296EB4;
   --tk-color-border-focus: #296EB4;
   --tk-color-border-agent: #1CA079;
@@ -749,6 +750,7 @@
     --tk-color-border-subtle: #23292A;
     --tk-color-border-default: #30383A;
     --tk-color-border-strong: #808B8E;
+    --tk-color-border-input: #6A7477;
     --tk-color-border-brand: #79AAE1;
     --tk-color-border-focus: #79AAE1;
     --tk-color-border-agent: #17C293;
@@ -888,7 +890,7 @@
     --tk-color-chart-label: #D1DDE0;
     --tk-color-art-halo: #F4F4ED;
     --tk-component-input-bg: #171B1C;
-    --tk-component-input-border: #808B8E;
+    --tk-component-input-border: #6A7477;
     --tk-component-input-border-hover: #A6B0B8;
     --tk-component-input-border-focus: #79AAE1;
     --tk-component-input-border-error: #F28075;
@@ -987,6 +989,7 @@
   --tk-color-border-subtle: #23292A;
   --tk-color-border-default: #30383A;
   --tk-color-border-strong: #808B8E;
+  --tk-color-border-input: #6A7477;
   --tk-color-border-brand: #79AAE1;
   --tk-color-border-focus: #79AAE1;
   --tk-color-border-agent: #17C293;
@@ -1126,7 +1129,7 @@
   --tk-color-chart-label: #D1DDE0;
   --tk-color-art-halo: #F4F4ED;
   --tk-component-input-bg: #171B1C;
-  --tk-component-input-border: #808B8E;
+  --tk-component-input-border: #6A7477;
   --tk-component-input-border-hover: #A6B0B8;
   --tk-component-input-border-focus: #79AAE1;
   --tk-component-input-border-error: #F28075;

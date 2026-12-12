@@ -22,6 +22,32 @@
 .tk-screen__body:focus-visible { outline-offset: calc(-1 * var(--tk-focus-ring-width)); }
 .tk-screen__head { display: flex; flex-direction: column; gap: var(--tk-space-1); padding-block: var(--tk-space-5) var(--tk-space-2); }
 .tk-screen__head > * { margin: 0; }
+/* 헤더 제목은 같은 화면 본문 컨테이너의 폭·안쪽 여백을 따른다(데스크톱). 본문은 가운데 정렬인데 제목만 메인 영역 왼쪽 끝에 붙어 축이 둘이 되던 문제.
+   채팅·분할 작업 공간처럼 본문이 컨테이너 없이 전체 폭을 쓰는 화면은 조건에 걸리지 않아 그대로 전체 폭이다.
+   컨테이너 최대 폭은 변형마다 다르므로 같은 변형을 :has 로 읽는다(기본값은 :where 로 특이도 0 이라 변형 규칙이 항상 이긴다). 제목 상자 안쪽 여백(space-1)만큼 덜어 글자 시작선이 본문 글자 시작선과 같다. */
+@media (min-width: 1024px) {
+  :where(.tk-screen:has(> .tk-screen__body > .tk-container), .tk-screen:has(> .tk-split:not([data-open]) > .tk-split__pane--primary > .tk-screen__body > .tk-container)) > .tk-header > .tk-header__inner {
+    --tk-_hmax: var(--tk-size-container-xl);
+    max-width: var(--tk-_hmax); margin-inline: auto;
+    padding-inline: calc(var(--tk-size-layout-page-gutter-lg) - var(--tk-space-1));
+  }
+  .tk-screen:has(> .tk-screen__body > .tk-container--prose) > .tk-header > .tk-header__inner,
+  .tk-screen:has(> .tk-split:not([data-open]) > .tk-split__pane--primary > .tk-screen__body > .tk-container--prose) > .tk-header > .tk-header__inner { --tk-_hmax: calc(var(--tk-size-container-prose) + 2 * var(--tk-size-layout-page-gutter-lg)); }
+  .tk-screen:has(> .tk-screen__body > .tk-container--sm) > .tk-header > .tk-header__inner,
+  .tk-screen:has(> .tk-split:not([data-open]) > .tk-split__pane--primary > .tk-screen__body > .tk-container--sm) > .tk-header > .tk-header__inner { --tk-_hmax: var(--tk-size-container-sm); }
+  .tk-screen:has(> .tk-screen__body > .tk-container--md) > .tk-header > .tk-header__inner,
+  .tk-screen:has(> .tk-split:not([data-open]) > .tk-split__pane--primary > .tk-screen__body > .tk-container--md) > .tk-header > .tk-header__inner { --tk-_hmax: var(--tk-size-container-md); }
+  .tk-screen:has(> .tk-screen__body > .tk-container--lg) > .tk-header > .tk-header__inner,
+  .tk-screen:has(> .tk-split:not([data-open]) > .tk-split__pane--primary > .tk-screen__body > .tk-container--lg) > .tk-header > .tk-header__inner { --tk-_hmax: var(--tk-size-container-lg); }
+  .tk-screen:has(> .tk-screen__body > .tk-container--full) > .tk-header > .tk-header__inner,
+  .tk-screen:has(> .tk-split:not([data-open]) > .tk-split__pane--primary > .tk-screen__body > .tk-container--full) > .tk-header > .tk-header__inner { --tk-_hmax: none; }
+  .tk-screen:has(> .tk-screen__body > .tk-container--thread) > .tk-header > .tk-header__inner,
+  .tk-screen:has(> .tk-split:not([data-open]) > .tk-split__pane--primary > .tk-screen__body > .tk-container--thread) > .tk-header > .tk-header__inner { --tk-_hmax: calc(var(--tk-size-container-thread) + 2 * var(--tk-size-layout-page-gutter)); }
+  /* 결과물 패널이 열린 분할 화면의 전체 폭 본문은 왼쪽 끝이 메인 왼쪽 끝이라, 가운데 정렬 없이 안쪽 여백만 맞춘다 */
+  .tk-screen:has(> .tk-split > .tk-split__pane--primary > .tk-screen__body > .tk-container--full) > .tk-header > .tk-header__inner { padding-inline: calc(var(--tk-size-layout-page-gutter-lg) - var(--tk-space-1)); }
+  .tk-screen:has(> .tk-screen__body > .tk-container--thread) > .tk-header > .tk-header__inner { padding-inline: calc(var(--tk-size-layout-page-gutter) - var(--tk-space-1)); }
+  .tk-screen:has(> .tk-split:not([data-open]) > .tk-split__pane--primary > .tk-screen__body > .tk-container--thread) > .tk-header > .tk-header__inner { padding-inline: calc(var(--tk-size-layout-page-gutter) - var(--tk-space-1)); }
+}
 
 /* Split: 채팅 | 작업 공간. xl 이상 기본 노출, lg 에서는 결과물을 열었을 때만. 손잡이는 role="separator"(키보드 ←→) */
 .tk-split { display: flex; flex: 1 1 auto; min-width: 0; min-height: 0; }

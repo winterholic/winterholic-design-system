@@ -26,10 +26,12 @@
 /* 제목: 한 줄 + 아래 메타 한 줄(세션 상태·연결). 남는 폭을 전부 쓰고 넘치면 말줄임 */
 .tk-header__title { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: var(--tk-space-0-5); padding-inline: var(--tk-space-1); }
 .tk-header__title > :first-child { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--tk-color-text-primary); font: var(--tk-font-weight-semibold) var(--tk-font-size-md) / var(--tk-font-line-height-snug) var(--tk-font-family-sans); }
-.tk-header__meta { display: flex; align-items: center; gap: var(--tk-space-1-5); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--tk-color-text-tertiary); font: var(--tk-font-weight-regular) var(--tk-font-size-xs) / var(--tk-font-line-height-normal) var(--tk-font-family-sans); }
+.tk-header__meta { display: flex; align-items: center; gap: var(--tk-space-1-5); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--tk-color-text-tertiary); font: var(--tk-font-weight-regular) var(--tk-font-size-xs) / var(--tk-font-line-height-snug) var(--tk-font-family-sans); }
 /* 메타가 글자 하나일 때: flex 상자 자체에는 text-overflow 가 먹지 않아(WebKit) 말줄임 없이 잘린다. 글자는 이 span 에 담는다 */
 .tk-header__meta > .tk-header__meta-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tk-header__actions { display: flex; align-items: center; gap: var(--tk-space-1); margin-left: auto; flex: none; }
+/* .tk-segmented 는 align-self: flex-start 라 헤더 행동 줄에서 위로 붙어 옆 아이콘 버튼과 중심이 어긋났다(개인/회사 전환, 중심 -4px). 헤더 안에서는 항상 가운데 */
+.tk-header__actions > * { align-self: center; }
 .tk-header__menu { display: inline-flex; }
 @media (min-width: 1024px) { .tk-header__menu { display: none; } }
 
